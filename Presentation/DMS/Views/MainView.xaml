@@ -1,0 +1,91 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:DMS.ViewModels" xmlns:dto="clr-namespace:Interfaces.DTO;assembly=Interfaces"
+ x:DataType="vm:MainViewModel" x:Class="DMS.Views.MainView"
+ BackgroundColor="{AppThemeBinding Light=#F1F5F8, Dark=#0E1D29}">
+ <ContentPage.Resources>
+  <Style x:Key="Nav" TargetType="Button">
+   <Setter Property="BackgroundColor" Value="#20384B"/>
+   <Setter Property="TextColor" Value="#EAF4FF"/>
+   <Setter Property="CornerRadius" Value="7"/>
+   <Setter Property="MinimumHeightRequest" Value="38"/>
+   <Setter Property="FontSize" Value="14"/>
+  </Style>
+ </ContentPage.Resources>
+ <Grid RowDefinitions="*,Auto">
+  <Grid ColumnDefinitions="2*,3*" IsVisible="True">
+   <Grid.Triggers>
+    <DataTrigger TargetType="Grid" Binding="{Binding SignedIn}" Value="True"><Setter Property="IsVisible" Value="False"/></DataTrigger>
+   </Grid.Triggers>
+   <Grid BackgroundColor="#10293B" Padding="50" RowDefinitions="Auto,*,Auto">
+    <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="14">
+     <HorizontalStackLayout Spacing="15">
+      <Image Source="dms_logo.png" WidthRequest="90" HeightRequest="66" Aspect="AspectFit" VerticalOptions="Center"/>
+      <Label Text="DMS" TextColor="White" FontSize="72" FontAttributes="Bold" VerticalOptions="Center"/>
+     </HorizontalStackLayout>
+     <BoxView Color="#60D6B8" HeightRequest="5" WidthRequest="75" HorizontalOptions="Start"/>
+     <Label Text="Dealership Management System" TextColor="#B7CCD9" FontSize="18"/>
+    </VerticalStackLayout>
+    <Label Grid.Row="2" Text="Управление автосалоном" TextColor="#B7CCD9" FontSize="16"/>
+   </Grid>
+   <ScrollView Grid.Column="1">
+    <VerticalStackLayout Padding="24,36" WidthRequest="425" HorizontalOptions="Center" VerticalOptions="Center" Spacing="15">
+     <Label Text="Вход в систему" FontSize="28" FontAttributes="Bold">
+      <Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Registering}" Value="True"><Setter Property="Text" Value="Регистрация клиента"/></DataTrigger></Label.Triggers>
+     </Label>
+     <VerticalStackLayout IsVisible="{Binding Registering}" Spacing="12">
+      <Entry Placeholder="Фамилия, имя, отчество" Text="{Binding FullName}"/>
+      <Entry Placeholder="Телефон" Text="{Binding Phone}"/>
+      <Entry Placeholder="Паспорт · 10 цифр" Text="{Binding Passport}"/>
+     </VerticalStackLayout>
+     <Entry Placeholder="Логин" Text="{Binding Login}"/>
+     <Entry Placeholder="Пароль · от 8 символов" IsPassword="True" Text="{Binding Password}" ReturnCommand="{Binding EnterCommand}"/>
+     <Button Text="Войти" Command="{Binding EnterCommand}">
+      <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding Registering}" Value="True"><Setter Property="Text" Value="Зарегистрироваться"/></DataTrigger></Button.Triggers>
+     </Button>
+     <Button Text="Регистрация клиента" Command="{Binding ToggleRegistrationCommand}" Style="{StaticResource Soft}">
+      <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding Registering}" Value="True"><Setter Property="Text" Value="Вернуться ко входу"/></DataTrigger></Button.Triggers>
+     </Button>
+     <Button Text="Сменить тему" Command="{Binding ThemeCommand}" Style="{StaticResource Soft}" HorizontalOptions="Start"/>
+    </VerticalStackLayout>
+   </ScrollView>
+  </Grid>
+  <Grid IsVisible="{Binding SignedIn}" ColumnDefinitions="205,*">
+   <Grid RowDefinitions="Auto,*,Auto" BackgroundColor="#10293B" Padding="14,22,14,14" RowSpacing="14">
+    <VerticalStackLayout Spacing="5" Padding="8,0">
+     <HorizontalStackLayout Spacing="9" Margin="0,0,0,4">
+      <Image Source="dms_logo.png" WidthRequest="38" HeightRequest="28" Aspect="AspectFit" VerticalOptions="Center"/>
+      <Label Text="DMS" TextColor="White" CharacterSpacing="2" FontSize="23" FontAttributes="Bold" VerticalOptions="Center"/>
+     </HorizontalStackLayout>
+     <Label Text="{Binding Name}" TextColor="#DAE8EF" FontSize="13"/>
+    </VerticalStackLayout>
+    <ScrollView Grid.Row="1">
+     <VerticalStackLayout Spacing="5">
+      <Button Text="Каталог" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Каталог"/>
+      <Button Text="Новая сделка" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Новая сделка" IsVisible="{Binding Manager}"/>
+      <Button Text="История сделок" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="История сделок" IsVisible="{Binding Manager}"/>
+      <Button Text="Автомобили" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Автомобили" IsVisible="{Binding Staff}"/>
+      <Button Text="Клиенты" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Клиенты" IsVisible="{Binding Staff}"/>
+      <Button Text="Марки" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Марки" IsVisible="{Binding Admin}"/>
+      <Button Text="Модели" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Модели" IsVisible="{Binding Admin}"/>
+      <Button Text="Комплектации" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Комплектации" IsVisible="{Binding Admin}"/>
+      <Button Text="Услуги" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Услуги" IsVisible="{Binding Admin}"/>
+      <Button Text="Акции" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Акции" IsVisible="{Binding Admin}"/>
+      <Button Text="Сотрудники" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Сотрудники" IsVisible="{Binding Admin}"/>
+      <Button Text="Пользователи" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Пользователи" IsVisible="{Binding Admin}"/>
+      <Button Text="Отчёты" Style="{StaticResource Nav}" Command="{Binding OpenCommand}" CommandParameter="Отчёты" IsVisible="{Binding Admin}"/>
+     </VerticalStackLayout>
+    </ScrollView>
+    <Button Grid.Row="2" Text="Выйти" Command="{Binding ExitCommand}" Style="{StaticResource Nav}"/>
+   </Grid>
+   <Grid Grid.Column="1" Padding="24,18" RowSpacing="17" RowDefinitions="Auto,*">
+    <Grid ColumnDefinitions="*,Auto">
+     <Label Text="{Binding Title}" FontSize="26" FontAttributes="Bold"/>
+     <Button Grid.Column="1" Text="Сменить тему" Command="{Binding ThemeCommand}" Style="{StaticResource Soft}"/>
+    </Grid>
+    <ContentView x:Name="Body" Grid.Row="1"/>
+   </Grid>
+  </Grid>
+  <Label Grid.Row="1" Text="{Binding Notice.Message}" MaxLines="3" Padding="18,9" TextColor="#FFF8DB" BackgroundColor="#63440B">
+   <Label.Triggers><DataTrigger TargetType="Label" Binding="{Binding Notice.Message}" Value=""><Setter Property="IsVisible" Value="False"/></DataTrigger></Label.Triggers>
+  </Label>
+ </Grid>
+</ContentPage>

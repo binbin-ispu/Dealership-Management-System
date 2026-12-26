@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../ApplicationCore/Interfaces/Interfaces.csproj" />
+    <ProjectReference Include="../../ApplicationCore/DomainModel/DomainModel.csproj" />
+    <ProjectReference Include="../../Infrastructure/DAL/DAL.csproj" />
+  </ItemGroup>
+
+</Project>

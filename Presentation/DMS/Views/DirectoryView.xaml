@@ -1,0 +1,53 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:DMS.ViewModels" xmlns:dto="clr-namespace:Interfaces.DTO;assembly=Interfaces"
+ x:DataType="vm:DirectoryViewModel" x:Class="DMS.Views.DirectoryView">
+ <Grid ColumnDefinitions="5*,4*" ColumnSpacing="16">
+  <Border>
+   <Grid RowDefinitions="Auto,*" RowSpacing="12">
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+     <Entry Text="{Binding Search}" Placeholder="Поиск по списку"/>
+     <Button Grid.Column="1" Text="Добавить" Command="{Binding NewCommand}"/>
+    </Grid>
+    <Grid Grid.Row="1"><CollectionView ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected, Mode=TwoWay}" SelectionMode="Single" EmptyView="Записей нет">
+    <CollectionView.ItemTemplate>
+     <DataTemplate x:DataType="dto:Row">
+      <Grid Padding="10,12" RowDefinitions="Auto,Auto" RowSpacing="4">
+       <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+         <VisualState x:Name="Normal"><VisualState.Setters><Setter Property="BackgroundColor" Value="Transparent"/></VisualState.Setters></VisualState>
+         <VisualState x:Name="Selected"><VisualState.Setters><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DAEFE9, Dark=#214D4C}"/></VisualState.Setters></VisualState>
+        </VisualStateGroup>
+       </VisualStateManager.VisualStateGroups>
+       <Label Grid.Row="0" Text="{Binding Title}" FontAttributes="Bold" />
+       <Label Grid.Row="1" Text="{Binding Detail}" Style="{StaticResource Muted}" />
+      </Grid>
+     </DataTemplate>
+    </CollectionView.ItemTemplate>
+   </CollectionView></Grid>
+   </Grid>
+  </Border>
+  <Border Grid.Column="1">
+   <ScrollView>
+    <VerticalStackLayout Spacing="14">
+     <Label Text="{Binding Mode}" Style="{StaticResource Heading}"/>
+     <VerticalStackLayout Spacing="10" BindableLayout.ItemsSource="{Binding Fields}">
+      <BindableLayout.ItemTemplate>
+       <DataTemplate x:DataType="vm:Field">
+        <VerticalStackLayout Spacing="3">
+         <Label Text="{Binding Label}" Style="{StaticResource Muted}"/>
+         <Entry Text="{Binding Value}" IsPassword="{Binding Secret}" IsVisible="{Binding HasEntry}"/>
+         <Picker ItemsSource="{Binding Choices}" ItemDisplayBinding="{Binding Title, x:DataType=dto:Option}" SelectedItem="{Binding Selected, Mode=TwoWay}" IsVisible="{Binding HasList}" Title="Выберите значение"/>
+        </VerticalStackLayout>
+       </DataTemplate>
+      </BindableLayout.ItemTemplate>
+     </VerticalStackLayout>
+     <Button Text="Сохранить" Command="{Binding SaveCommand}"/>
+     <Button Text="Удалить" BackgroundColor="#A53843" IsVisible="{Binding Editing}" Command="{Binding DeleteCommand}">
+      <Button.Triggers><DataTrigger TargetType="Button" Binding="{Binding Deleting}" Value="True"><Setter Property="Text" Value="Подтвердить удаление"/></DataTrigger></Button.Triggers>
+     </Button>
+     <Button Text="Отмена" Style="{StaticResource Soft}" Command="{Binding NewCommand}" IsVisible="{Binding Editing}"/>
+    </VerticalStackLayout>
+   </ScrollView>
+  </Border>
+ </Grid>
+</ContentView>
+

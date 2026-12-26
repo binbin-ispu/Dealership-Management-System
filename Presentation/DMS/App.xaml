@@ -1,0 +1,42 @@
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="DMS.App">
+ <Application.Resources>
+  <ResourceDictionary>
+   <Style TargetType="Label">
+    <Setter Property="TextColor" Value="{AppThemeBinding Light=#152B3C, Dark=#ECF4FF}"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="VerticalTextAlignment" Value="Center"/>
+   </Style>
+   <Style TargetType="Label" x:Key="Muted">
+    <Setter Property="TextColor" Value="{AppThemeBinding Light=#52667A, Dark=#A7BACD}"/>
+    <Setter Property="FontSize" Value="13"/>
+   </Style>
+   <Style TargetType="Label" x:Key="Heading">
+    <Setter Property="FontSize" Value="21"/>
+    <Setter Property="FontAttributes" Value="Bold"/>
+    <Setter Property="TextColor" Value="{AppThemeBinding Light=#112C40, Dark=#F1F7FC}"/>
+   </Style>
+   <Style TargetType="Button">
+    <Setter Property="BackgroundColor" Value="#13665D"/>
+    <Setter Property="TextColor" Value="White"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="Padding" Value="16,10"/>
+    <Setter Property="FontSize" Value="14"/>
+    <Setter Property="MinimumHeightRequest" Value="40"/>
+   </Style>
+   <Style TargetType="Button" x:Key="Soft">
+    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DDEBEA, Dark=#243E49}"/>
+    <Setter Property="TextColor" Value="{AppThemeBinding Light=#0D564E, Dark=#A7F2E5}"/>
+    <Setter Property="CornerRadius" Value="8"/>
+    <Setter Property="MinimumHeightRequest" Value="38"/>
+    <Setter Property="Padding" Value="14,8"/>
+   </Style>
+   <Style TargetType="Border">
+    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=White, Dark=#172936}"/>
+    <Setter Property="Stroke" Value="{AppThemeBinding Light=#DAE4EA, Dark=#304354}"/>
+    <Setter Property="Padding" Value="18"/>
+    <Setter Property="StrokeShape" Value="RoundRectangle 14"/>
+   </Style>
+  </ResourceDictionary>
+ </Application.Resources>
+</Application>

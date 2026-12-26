@@ -1,0 +1,55 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:DMS.ViewModels" xmlns:dto="clr-namespace:Interfaces.DTO;assembly=Interfaces"
+ x:DataType="vm:CatalogViewModel" x:Class="DMS.Views.CatalogView">
+ <Grid RowDefinitions="Auto,*" RowSpacing="16">
+  <Grid ColumnDefinitions="*,110,110,Auto,Auto" ColumnSpacing="8">
+   <Entry Text="{Binding Search}" Placeholder="Марка, модель, кузов, комплектация, VIN…" ReturnCommand="{Binding ApplyCommand}"/>
+   <Entry Grid.Column="1" Text="{Binding From}" Placeholder="От, ₽"/>
+   <Entry Grid.Column="2" Text="{Binding To}" Placeholder="До, ₽"/>
+   <Button Grid.Column="3" Text="Найти" Command="{Binding ApplyCommand}"/>
+   <Button Grid.Column="4" Text="Сбросить" Style="{StaticResource Soft}" Command="{Binding LoadCommand}"/>
+  </Grid>
+  <Grid Grid.Row="1" ColumnDefinitions="4*,5*" ColumnSpacing="16">
+   <Border>
+    <Grid RowDefinitions="Auto,*" RowSpacing="12">
+     <Label Text="{Binding Count}" Style="{StaticResource Heading}"/>
+     <Grid Grid.Row="1"><CollectionView ItemsSource="{Binding Items}" SelectedItem="{Binding Selected, Mode=TwoWay}" SelectionMode="Single" EmptyView="Записей нет">
+    <CollectionView.ItemTemplate>
+     <DataTemplate x:DataType="dto:CarCard">
+      <Grid Padding="10,12" RowDefinitions="Auto,Auto,Auto" RowSpacing="4">
+       <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+         <VisualState x:Name="Normal"><VisualState.Setters><Setter Property="BackgroundColor" Value="Transparent"/></VisualState.Setters></VisualState>
+         <VisualState x:Name="Selected"><VisualState.Setters><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DAEFE9, Dark=#214D4C}"/></VisualState.Setters></VisualState>
+        </VisualStateGroup>
+       </VisualStateManager.VisualStateGroups>
+       <Label Grid.Row="0" Text="{Binding Title}" FontAttributes="Bold" />
+       <Label Grid.Row="1" Text="{Binding Info}" Style="{StaticResource Muted}" />
+       <Label Grid.Row="2" Text="{Binding Price, StringFormat='{0:N2} ₽'}" Style="{StaticResource Muted}" />
+      </Grid>
+     </DataTemplate>
+    </CollectionView.ItemTemplate>
+   </CollectionView></Grid>
+    </Grid>
+   </Border>
+   <Border Grid.Column="1">
+    <ScrollView>
+     <VerticalStackLayout Spacing="12">
+      <VerticalStackLayout.Triggers><DataTrigger TargetType="VerticalStackLayout" Binding="{Binding Selected}" Value="{x:Null}"><Setter Property="IsVisible" Value="False"/></DataTrigger></VerticalStackLayout.Triggers>
+      <Label Text="{Binding Selected.Title}" Style="{StaticResource Heading}"/>
+      <Image HeightRequest="400" Aspect="AspectFit" HorizontalOptions="Fill" VerticalOptions="Center" Source="{Binding Photo}"/>
+      <Label Text="{Binding PhotoNote}" Style="{StaticResource Muted}">
+       <Label.GestureRecognizers><TapGestureRecognizer Command="{Binding SourceCommand}"/></Label.GestureRecognizers>
+      </Label>
+      <Label Text="{Binding Selected.Price, StringFormat='{0:N2} ₽'}" FontSize="24" FontAttributes="Bold"/>
+      <Label Text="{Binding Selected.Info}"/>
+      <Label Text="{Binding Selected.Vin, StringFormat='VIN   {0}'}" Style="{StaticResource Muted}"/>
+      <BoxView Color="#668899" HeightRequest="1" Opacity="0.4"/>
+      <Label Text="{Binding Selected.Trim, StringFormat='Комплектация:  {0}'}" FontAttributes="Bold"/>
+      <Label Text="{Binding Selected.Specs}"/>
+     </VerticalStackLayout>
+    </ScrollView>
+   </Border>
+  </Grid>
+ </Grid>
+</ContentView>
+

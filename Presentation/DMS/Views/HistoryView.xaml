@@ -1,0 +1,30 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:DMS.ViewModels" xmlns:dto="clr-namespace:Interfaces.DTO;assembly=Interfaces"
+ x:DataType="vm:OrderViewModel" x:Class="DMS.Views.HistoryView">
+ <Grid ColumnDefinitions="4*,5*" ColumnSpacing="16">
+  <Border><CollectionView ItemsSource="{Binding History}" SelectedItem="{Binding Selected, Mode=TwoWay}" SelectionMode="Single" EmptyView="Записей нет">
+    <CollectionView.ItemTemplate>
+     <DataTemplate x:DataType="dto:Sale">
+      <Grid Padding="10,12" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4">
+       <VisualStateManager.VisualStateGroups>
+        <VisualStateGroup x:Name="CommonStates">
+         <VisualState x:Name="Normal"><VisualState.Setters><Setter Property="BackgroundColor" Value="Transparent"/></VisualState.Setters></VisualState>
+         <VisualState x:Name="Selected"><VisualState.Setters><Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#DAEFE9, Dark=#214D4C}"/></VisualState.Setters></VisualState>
+        </VisualStateGroup>
+       </VisualStateManager.VisualStateGroups>
+       <Label Grid.Row="0" Text="{Binding Id, StringFormat='Заказ № {0}'}" FontAttributes="Bold" />
+       <Label Grid.Row="1" Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" Style="{StaticResource Muted}" />
+       <Label Grid.Row="2" Text="{Binding Receipt.Car.Title}" Style="{StaticResource Muted}" />
+       <Label Grid.Row="3" Text="{Binding Receipt.Client}" Style="{StaticResource Muted}" />
+      </Grid>
+     </DataTemplate>
+    </CollectionView.ItemTemplate>
+   </CollectionView></Border>
+  <Border Grid.Column="1">
+   <Grid RowDefinitions="*,Auto" RowSpacing="14" IsVisible="{Binding HasSale}">
+    <ScrollView><Label Text="{Binding Details}" FontSize="16" LineHeight="1.35" VerticalOptions="Start"/></ScrollView>
+    <Button Grid.Row="1" Text="Повторно сформировать PDF" Command="{Binding PrintCommand}"/>
+   </Grid>
+  </Border>
+ </Grid>
+</ContentView>
+

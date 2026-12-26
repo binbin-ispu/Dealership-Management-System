@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../ApplicationCore/DomainModel/DomainModel.csproj" />
+  </ItemGroup>
+
+</Project>

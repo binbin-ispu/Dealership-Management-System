@@ -1,0 +1,28 @@
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:DMS.ViewModels" xmlns:dto="clr-namespace:Interfaces.DTO;assembly=Interfaces"
+ x:DataType="vm:ReportViewModel" x:Class="DMS.Views.ReportView">
+ <Grid RowDefinitions="Auto,Auto,*" RowSpacing="15">
+  <Border>
+   <VerticalStackLayout Spacing="10">
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+     <Picker ItemsSource="{Binding Types}" SelectedIndex="{Binding Type}"/>
+     <Button Grid.Column="1" Text="Сформировать" Command="{Binding BuildCommand}"/>
+     <Button Grid.Column="2" Text="Сбросить" Command="{Binding ResetCommand}" Style="{StaticResource Soft}"/>
+    </Grid>
+    <Grid IsVisible="{Binding Period}" ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="10">
+     <Label Text="С"/><DatePicker Grid.Column="1" Date="{Binding From}" Format="dd.MM.yyyy"/>
+     <Label Grid.Column="2" Text="По"/><DatePicker Grid.Column="3" Date="{Binding To}" Format="dd.MM.yyyy"/>
+    </Grid>
+    <Grid IsVisible="{Binding Sales}" ColumnDefinitions="2*,*,*" ColumnSpacing="12">
+     <Picker ItemsSource="{Binding Managers}" ItemDisplayBinding="{Binding Title, x:DataType=dto:Option}" SelectedItem="{Binding Manager}"/>
+     <Picker Grid.Column="1" ItemsSource="{Binding Brands}" SelectedItem="{Binding Brand}"/>
+     <Picker Grid.Column="2" ItemsSource="{Binding Models}" SelectedItem="{Binding Model}"/>
+    </Grid>
+   </VerticalStackLayout>
+  </Border>
+  <Label Grid.Row="1" Text="{Binding Result.Summary}" FontAttributes="Bold" FontSize="17"/>
+  <Border Grid.Row="2">
+   <ScrollView Orientation="Both"><VerticalStackLayout x:Name="Table" Spacing="0"/></ScrollView>
+  </Border>
+ </Grid>
+</ContentView>
+
